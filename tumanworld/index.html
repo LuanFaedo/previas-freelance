@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TumanWorld — Minecraft Server</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#0b0f0c;color:#e8f2e8}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 20px;background:radial-gradient(900px 500px at 50% -10%,#2e7d32aa,transparent),linear-gradient(180deg,#102015,#0b0f0c)}
+.badge{border:1px solid #4caf50;color:#a5d6a7;padding:6px 14px;border-radius:999px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(48px,9vw,96px);margin:18px 0 6px;letter-spacing:-.02em}h1 span{color:#66bb6a}
+.sub{max-width:640px;color:#c8d8c8;font-size:19px;line-height:1.55}
+.ip{margin-top:26px;display:flex;gap:0;background:#141b15;border:1px solid #335233;border-radius:14px;overflow:hidden}
+.ip code{padding:16px 20px;font-size:17px;color:#dcedc8}.ip button{background:#43a047;color:#fff;border:0;padding:0 22px;font-weight:700;cursor:pointer;font-size:15px}
+.cta{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{background:#43a047;color:#fff;padding:14px 26px;border-radius:12px;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;border:1px solid #4caf50;color:#a5d6a7}
+section{max-width:1080px;margin:0 auto;padding:64px 20px}h2{font-size:34px;margin:0 0 8px}.lead{color:#b9cbb9;margin-bottom:28px}
+.tabs{display:flex;gap:10px;margin-bottom:18px}.tab{flex:1;padding:16px;border-radius:14px;border:1px solid #335233;background:#121812;color:#cfe3cf;font-size:18px;font-weight:700;cursor:pointer}
+.tab.on{background:#1b2b1b;border-color:#66bb6a;color:#fff}
+.card{background:#121812;border:1px solid #2c3f2c;border-radius:18px;padding:28px;box-shadow:0 18px 40px #0008}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.mini{background:#0f150f;border:1px solid #2c3f2c;border-radius:14px;padding:20px}.mini b{color:#a5d6a7}
+details{background:#121812;border:1px solid #2c3f2c;border-radius:14px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;font-size:17px}details p{color:#c8d8c8;line-height:1.6}
+.auth{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}@media(max-width:760px){.auth{grid-template-columns:1fr}}
+label{display:block;margin:14px 0 6px;color:#b9cbb9;font-size:14px}
+input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #335233;background:#0f150f;color:#fff;font-size:16px}
+.msg{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}.ok{background:#1b3a1f;color:#c8e6c9;display:block}.err{background:#3a1b1b;color:#ffcdd2;display:block}
+.profile{display:none}.avatar{width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,#43a047,#1b5e20);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800}
+footer{text-align:center;color:#8fa58f;padding:36px 20px;border-top:1px solid #223322}
+.note{font-size:13px;color:#8fa58f;margin-top:10px}
+</style></head><body>
+<header class="hero">
+<div class="badge">Minecraft Server</div>
+<h1>Tuman<span>World</span></h1>
+<p class="sub">Two ways to play, one world. Survive together — or trust no one. Pick your mode, read the rules, create your account and jump in.</p>
+<div class="ip"><code id="ip">play.tumanworld.example</code><button onclick="copyIP(this)">Copy IP</button></div>
+<div class="note">Preview: the real server IP replaces this placeholder at launch.</div>
+<div class="cta"><a class="btn" href="#modes">Compare Anarchy vs Survival</a><a class="btn ghost" href="#join">Create account</a></div>
+</header>
+
+<section id="modes"><h2>Choose your mode</h2><p class="lead">Both modes, explained side by side — click to switch.</p>
+<div class="tabs"><button class="tab on" id="tA" onclick="mode('a')">⚔️ Anarchy</button><button class="tab" id="tS" onclick="mode('s')">🌲 Survival</button></div>
+<div class="card" id="modeCard"></div></section>
+
+<section><h2>Server rules</h2><p class="lead">Clear rules, no surprises. Final wording is yours — these sections are ready for your text.</p>
+<details open><summary>1. Fair play</summary><p>No hacked clients, X-ray, duping or exploiting bugs. Report bugs to staff instead of using them.</p></details>
+<details><summary>2. Respect other players</summary><p>No harassment, hate speech or doxxing in chat, signs or builds — in both modes.</p></details>
+<details><summary>3. Griefing &amp; raiding</summary><p>Anarchy: raiding and griefing are part of the game. Survival: claims are protected; griefing claimed land is punished.</p></details>
+<details><summary>4. Accounts</summary><p>One account per player. Account sharing and selling accounts are not allowed.</p></details>
+<details><summary>5. Staff decisions</summary><p>Staff may warn, mute, kick or ban depending on severity. Appeals go through the site account page.</p></details>
+</section>
+
+<section id="join"><h2>Join TumanWorld</h2><p class="lead">Player registration and login — try the flow right here in the preview.</p>
+<div class="auth">
+<div class="card">
+<div class="tabs"><button class="tab on" id="tReg" onclick="authTab('reg')">Register</button><button class="tab" id="tLog" onclick="authTab('log')">Log in</button></div>
+<form id="authForm" onsubmit="return submitAuth(event)">
+<label>Minecraft nickname</label><input id="nick" placeholder="e.g. Steve_99" autocomplete="off">
+<label id="emailL">Email</label><input id="email" type="email" placeholder="you@example.com">
+<label>Password</label><input id="pass" type="password" placeholder="At least 8 characters">
+<button class="btn" style="width:100%;margin-top:20px" id="authBtn">Create my account</button>
+<div class="msg" id="authMsg"></div>
+<p class="note">Demo only — nothing is sent or stored. In the real site this connects to your account system (site-only accounts, or your server auth plugin — your choice).</p>
+</form></div>
+<div class="card profile" id="profile">
+<div style="display:flex;gap:16px;align-items:center"><div class="avatar" id="av">?</div>
+<div><b id="pNick" style="font-size:22px"></b><div style="color:#a5d6a7">● Online — welcome to TumanWorld</div></div></div>
+<div class="grid" style="margin-top:22px">
+<div class="mini"><b>Mode</b><br><span id="pMode">Anarchy</span></div>
+<div class="mini"><b>Rank</b><br>Player</div>
+<div class="mini"><b>Balance / stats</b><br>Shown here if connected to the server plugin</div>
+</div>
+<button class="btn ghost" style="margin-top:20px" onclick="logout()">Log out</button>
+</div>
+</div></section>
+<footer>TumanWorld — preview built for this project. Home, modes, rules and account flow are clickable above; final texts, IP and account connection are set together with you.</footer>
+<script>
+const modes={
+a:{t:"⚔️ Anarchy — no rules but the basics",d:"Build far, hide well, trust no one. Bases can be raided, alliances break, and the spawn is a battlefield. For players who want total freedom and real risk.",f:[["Raiding & griefing","Allowed — protect what you build"],["Claims","None. Distance and secrecy are your defense"],["PvP","Everywhere, anytime"],["Best for","Experienced players who like danger"]]},
+s:{t:"🌲 Survival — build together, safely",d:"Classic survival with protected claims, a friendly community and events. Your house stays yours; progress at your own pace, alone or with friends.",f:[["Raiding & griefing","Not allowed on claimed land"],["Claims","Protect your builds with claim blocks"],["PvP","Only in arenas and events"],["Best for","Builders, beginners and groups"]]}
+};
+let cur='a',tab='reg';
+function mode(k){cur=k;document.getElementById('tA').classList.toggle('on',k=='a');document.getElementById('tS').classList.toggle('on',k=='s');
+const m=modes[k];document.getElementById('modeCard').innerHTML=`<h3 style="margin-top:0;font-size:24px">${m.t}</h3><p style="color:#c8d8c8;line-height:1.6">${m.d}</p><div class="grid">${m.f.map(x=>`<div class="mini"><b>${x[0]}</b><br>${x[1]}</div>`).join('')}</div>`;
+document.getElementById('pMode').textContent=k=='a'?'Anarchy':'Survival';}
+function authTab(k){tab=k;document.getElementById('tReg').classList.toggle('on',k=='reg');document.getElementById('tLog').classList.toggle('on',k=='log');
+document.getElementById('emailL').style.display=k=='reg'?'block':'none';document.getElementById('email').style.display=k=='reg'?'block':'none';
+document.getElementById('authBtn').textContent=k=='reg'?'Create my account':'Log in';}
+function submitAuth(e){e.preventDefault();const n=document.getElementById('nick').value.trim(),p=document.getElementById('pass').value,em=document.getElementById('email').value.trim(),msg=document.getElementById('authMsg');
+msg.className='msg';
+if(n.length<3){msg.className='msg err';msg.textContent='Nickname needs at least 3 characters.';return false}
+if(tab=='reg'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.className='msg err';msg.textContent='Enter a valid email to register.';return false}
+if(p.length<8){msg.className='msg err';msg.textContent='Password needs at least 8 characters.';return false}
+msg.className='msg ok';msg.textContent=(tab=='reg'?'Account created for ':'Welcome back, ')+n+'!';
+document.getElementById('profile').style.display='block';document.getElementById('pNick').textContent=n;document.getElementById('av').textContent=n[0].toUpperCase();
+document.getElementById('profile').scrollIntoView({behavior:'smooth',block:'center'});return false}
+function logout(){document.getElementById('profile').style.display='none';document.getElementById('authMsg').className='msg'}
+function copyIP(b){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('ip').textContent);b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy IP',1600)}
+mode('a');
+</script></body></html>
